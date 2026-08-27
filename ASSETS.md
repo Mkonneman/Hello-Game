@@ -1,0 +1,1 @@
+Groot.jpg - Public Domain
