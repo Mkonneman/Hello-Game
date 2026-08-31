@@ -12,6 +12,7 @@ public class HelloGame : Game
 
     private Texture2D _texture;
     private Vector2 _position;
+    private Rectangle _bounds;
 
     private Vector2 _direction;
     public HelloGame()
@@ -26,6 +27,7 @@ public class HelloGame : Game
         // TODO: Add your initialization logic here
 
         base.Initialize();
+        _bounds = new(0,0,100,100);
     }
 
     protected override void LoadContent()
@@ -56,11 +58,14 @@ public class HelloGame : Game
         // TODO: Add your update logic here
         _position += _direction * (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-        if(_position.X < 0 || _position.X > GraphicsDevice.Viewport.Width - _texture.Width)
+        if(_position.X < 0 || _position.X > GraphicsDevice.Viewport.Width - _bounds.Width)
             _direction.X *= -1;
 
-        if(_position.Y < 0 || _position.Y > GraphicsDevice.Viewport.Height - _texture.Height)
+        if(_position.Y < 0 || _position.Y > GraphicsDevice.Viewport.Height - _bounds.Height)
             _direction.Y *= -1;
+
+        _bounds.X = (int)_position.X;
+        _bounds.Y = (int)_position.Y; 
 
         base.Update(gameTime);
     }
@@ -71,7 +76,7 @@ public class HelloGame : Game
 
         // TODO: Add your drawing code here
         _spriteBatch.Begin();
-        _spriteBatch.Draw(_texture, _position, 100,100, Color.Yellow);
+        _spriteBatch.Draw(_texture, _bounds, Color.Yellow);
         _spriteBatch.End();
 
         base.Draw(gameTime);
